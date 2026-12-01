@@ -19,6 +19,8 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      TROPHY_TOKEN: ${{ secrets.TROPHY_TOKEN }}
 
     # Mọi ảnh được sinh vào dist/ rồi đẩy lên nhánh 'output' cùng lúc.
     # Nếu một bước lỗi thì job dừng, nhánh 'output' giữ nguyên bản cũ.
@@ -52,14 +54,18 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
 
-      # Bảng Trophy (ghim theo commit vì repo không có tag phát hành)
+      # Bảng Trophy (ghim theo commit vì repo không có tag phát hành).
+      # Cần Personal Access Token (classic, scope read:user) lưu ở secret TROPHY_TOKEN,
+      # vì GITHUB_TOKEN mặc định không đọc được 'organizations' của user.
+      # Chưa có secret thì bỏ qua bước này.
       - name: generate trophy
+        if: env.TROPHY_TOKEN != ''
         uses: ryo-ma/github-profile-trophy@192693fe278231c9d3411f8d03fdb91b62fc3197
         with:
           username: ${{ github.repository_owner }}
           output_path: dist/trophy.svg
           theme: darkhub
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.TROPHY_TOKEN }}
 
       # Activity Graph: chụp lại ảnh từ instance Cloudflare mới của tác giả
       - name: fetch activity graph
