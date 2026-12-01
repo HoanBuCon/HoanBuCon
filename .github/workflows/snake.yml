@@ -1,25 +1,27 @@
-name: generate animation
+name: generate profile cards
 
 on:
-  # Tự động chạy mỗi 24 giờ
+  # Tự động chạy mỗi ngày lúc 00:00 UTC
   schedule:
-    - cron: "0 */24 * * *" 
-  
+    - cron: "0 0 * * *"
+
   # Cho phép chạy thủ công bất cứ lúc nào
   workflow_dispatch:
-  
+
   # Chạy mỗi khi push code lên nhánh master
   push:
     branches:
     - master
-    
+
 jobs:
   generate:
-    permissions: 
+    permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    
+    timeout-minutes: 10
+
+    # Mọi ảnh được sinh vào dist/ rồi đẩy lên nhánh 'output' cùng lúc.
+    # Nếu một bước lỗi thì job dừng, nhánh 'output' giữ nguyên bản cũ.
     steps:
       # Tạo file svg hình con rắn từ dữ liệu contribution
       - name: generate github-contribution-grid-snake.svg
@@ -29,9 +31,45 @@ jobs:
           outputs: |
             dist/snake.svg
             dist/snake-dark.svg?palette=github-dark
-          
-      # Đẩy file vừa tạo lên nhánh 'output' để hiển thị ở README
-      - name: push github-contribution-grid-snake.svg to the output branch
+
+      # Bảng GitHub Stats
+      - name: generate stats card
+        uses: readme-tools/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=dark&hide_border=true&title_color=fbf1c7&text_color=d4be98&icon_color=83a598&show=reviews,prs_merged
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      # Bảng Top Languages
+      - name: generate top languages card
+        uses: readme-tools/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&theme=dark&hide_border=true&title_color=fbf1c7&text_color=d4be98&icon_color=83a598
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      # Bảng Trophy (ghim theo commit vì repo không có tag phát hành)
+      - name: generate trophy
+        uses: ryo-ma/github-profile-trophy@192693fe278231c9d3411f8d03fdb91b62fc3197
+        with:
+          username: ${{ github.repository_owner }}
+          output_path: dist/trophy.svg
+          theme: darkhub
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Activity Graph: chụp lại ảnh từ instance Cloudflare mới của tác giả
+      - name: fetch activity graph
+        run: |
+          curl -fsSL --retry 3 -o dist/activity-graph.svg \
+            "https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=${{ github.repository_owner }}&bg_color=0D1117&color=3fb950&line=3fb950&point=FFFFFF&area=true&hide_border=true"
+          grep -q "<svg" dist/activity-graph.svg
+
+      # Đẩy các file vừa tạo lên nhánh 'output' để hiển thị ở README
+      - name: push cards to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output

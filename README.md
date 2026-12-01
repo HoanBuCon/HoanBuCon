@@ -76,7 +76,7 @@
 </p>
 
 <div align="center">
-  <p align="center"><img src="https://github-profile-trophy.vercel.app/?username=hoanbucon&theme=darkhub&no-frame=true&column=-1&margin-w=20&margin-h=10&title_color=fbf1c7&text_color=d4be98" alt="GitHub Trophies" /></p>
+  <p align="center"><img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/output/trophy.svg" alt="GitHub Trophies" /></p>
 
   <div align="center">
     <picture>
@@ -86,11 +86,11 @@
     </picture>
   </div>
   <p align="center">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=HoanBuCon&bg_color=0D1117&color=3fb950&line=3fb950&point=FFFFFF&area=true&hide_border=true" alt="GitHub Activity Graph" />
+    <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/output/activity-graph.svg" alt="GitHub Activity Graph" />
   </p>
   <br>
-  <img src="https://github-readme-stats.vercel.app/api?username=HoanBuCon&show_icons=true&theme=dark&hide_border=true&title_color=fbf1c7&text_color=d4be98&icon_color=83a598&show=reviews,prs_merged&cache_bust=22" alt="GitHub Stats">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=HoanBuCon&layout=compact&theme=dark&hide_border=true&title_color=fbf1c7&text_color=d4be98&icon_color=83a598&cache_bust=22" alt="Top Languages">
+  <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/output/stats.svg" alt="GitHub Stats">
+  <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/output/top-langs.svg" alt="Top Languages">
   <br>
   <img src="https://streak-stats.demolab.com?user=hoanbucon&theme=dark&hide_border=true&background=0D1117&ring=83a598&fire=fe8019&currStreakNum=fbf1c7&sideNums=fbf1c7&currStreakLabel=fbf1c7&sideLabels=d4be98&cache_bust=22" alt="GitHub Streak">
   <p align="center"><img src="https://komarev.com/ghpvc/?username=HoanBuCon&label=Profile%20views&color=2f2f2f&style=for-the-badge" alt="hoanbucon" /></p>
