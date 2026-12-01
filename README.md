@@ -72,7 +72,7 @@
 <hr>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=61DAFB&center=true&vCenter=true&width=435&lines=Computer+Vision+Researcher;Fullstack+Web+Developer;Meme+lord+🐧" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=61DAFB&center=true&vCenter=true&width=435&lines=AI+Engineer;Fullstack+Web+Developer;Meme+lord+🐧" alt="Typing SVG" />
 </p>
 
 <div align="center">
