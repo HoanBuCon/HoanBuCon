@@ -67,6 +67,13 @@ jobs:
           theme: darkhub
           token: ${{ env.TROPHY_TOKEN }}
 
+      # Bản Action không có tùy chọn no-frame nên tự xóa viền trắng của từng ô
+      - name: remove trophy frames
+        if: env.TROPHY_TOKEN != ''
+        run: |
+          sed -i 's/stroke="#e1e4e8"/stroke="none"/g' dist/trophy.svg
+          ! grep -q 'stroke="#e1e4e8"' dist/trophy.svg
+
       # Activity Graph: chụp lại ảnh từ instance Cloudflare mới của tác giả
       - name: fetch activity graph
         run: |
