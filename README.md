@@ -17,14 +17,12 @@
     <td width="65%" valign="top">
       <h3>About me:</h3>
       <ul>
-        <li>🔭 I’m currently working on <a href="https://github.com/HoanBuCon/Kuchiba-Chisa">Chisa AI</a> and <a href="https://github.com/HoanBuCon/Quiz-Website">LiemDai Quiz Website</a></li>
+        <li>🔭 I’m currently working on <a href="https://github.com/HoanBuCon/Kuchiba-Chisa">Chisa AI</a></li>
         <li>💝 My first project: <a href="https://github.com/HoanBuCon/Discord-Bot">Discord Bot</a></li>
         <li>👨‍💻 All of my projects are available at <a href="https://github.com/HoanBuCon?tab=repositories">My Repositories</a></li>
         <li>📝 I regularly create content on <a href="https://www.youtube.com/@sigmahoan">YouTube</a></li>
         <li>💬 Ask me about <strong>What?</strong></li>
         <li>📫 How to reach me: <a href="mailto:hoanbucon@gmail.com">hoanbucon@gmail.com</a> | <a href="http://hoanbucon.id.vn">hoanbucon.id.vn</a></li>
-        <li>📄 Know about my experiences: <strong>Error 404</strong></li>
-        <li>⚡ Fun fact: <strong>Milkita milk candy is made from sugar</strong></li>
       </ul>
     </td>
   </tr>
