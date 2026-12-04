@@ -1,9 +1,9 @@
 name: generate profile cards
 
 on:
-  # Tự động chạy mỗi ngày lúc 00:00 UTC
+  # Tự động chạy mỗi 12 giờ (00:00 và 12:00 UTC)
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 */12 * * *"
 
   # Cho phép chạy thủ công bất cứ lúc nào
   workflow_dispatch:
