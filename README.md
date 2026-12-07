@@ -30,7 +30,6 @@
         <li>💬 Ask me about <strong>What?</strong></li>
         <li>📫 How to reach me: <a href="mailto:hoanbucon@gmail.com">hoanbucon@gmail.com</a> | <a href="http://hoanbucon.id.vn">hoanbucon.id.vn</a></li>
         <li>🐛 My code works, I just don't know why</li>
-        <li>⚡ Fun fact: <strong>My model's accuracy goes up when I'm not watching</strong></li>
       </ul>
     </td>
   </tr>
