@@ -18,7 +18,7 @@ GLYPHS = "!@#$%^&*<>[]{}|/?~_+=01ΔΨΩΞЖ7"
 
 NAME = "HoanBuCon"
 # Kích thước (rộng, cao, cỡ chữ) cho từng loại
-SIZES = {"title": (440, 56, 26), "name": (640, 140, 96)}
+SIZES = {"title": (440, 56, 26), "name": (512, 112, 77)}
 LETTER_SPACING = "-0.12em"
 
 # Màu lấy từ scifi.css của web (.hero-cyberpunk-title / light-mode)
