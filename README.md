@@ -64,7 +64,11 @@
 <hr>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=61DAFB&center=true&vCenter=true&width=435&lines=AI+Engineer;Fullstack+Web+Developer;Meme+lord+🐧" alt="Typing SVG" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-light.svg">
+    <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-dark.svg" alt="AI Engineer / Fullstack Web Developer / Meme Lord" />
+  </picture>
 </p>
 
 <div align="center">
