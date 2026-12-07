@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-light.svg">
-    <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg" alt="HoanBuCon" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg?v=2">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-light.svg?v=2">
+    <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg?v=2" alt="HoanBuCon" />
   </picture>
 </p>
 
@@ -70,9 +70,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-light.svg">
-    <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-dark.svg" alt="AI Engineer / Fullstack Web Developer / Meme Lord" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-dark.svg?v=2">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-light.svg?v=2">
+    <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-title-dark.svg?v=2" alt="AI Engineer / Fullstack Web Developer / Meme Lord" />
   </picture>
 </p>
 
