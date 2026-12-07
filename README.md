@@ -5,7 +5,6 @@
     <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg" alt="HoanBuCon" />
   </picture>
 </p>
-<h3 align="center">AI Engineer Intern from Vietnam, focused on LLMs, RAG & Agentic AI</h3>
 
 <div align="center">
   <a href="https://hoanbucon.id.vn" target="_blank">
@@ -23,6 +22,7 @@
     <td width="65%" valign="top">
       <h3>About me:</h3>
       <ul>
+        <li>🤖 AI Engineer Intern from Vietnam, focused on <strong>LLMs, RAG & Agentic AI</strong></li>
         <li>🔭 I’m currently working on <a href="https://github.com/HoanBuCon/Kuchiba-Chisa">Chisa AI</a></li>
         <li>💝 My first project: <a href="https://github.com/HoanBuCon/Discord-Bot">Discord Bot</a></li>
         <li>👨‍💻 All of my projects are available at <a href="https://github.com/HoanBuCon?tab=repositories">My Repositories</a></li>
