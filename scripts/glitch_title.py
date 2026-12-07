@@ -1,7 +1,8 @@
 """Sinh SVG chữ glitch kiểu Cyberpunk cho README (giống tiêu đề HoanBuCon trên web portfolio).
 
 Chạy:  python scripts/glitch_title.py
-Kết quả: assets/glitch-title-dark.svg và assets/glitch-title-light.svg
+Kết quả: assets/glitch-title-{dark,light}.svg  (3 dòng đổi lần lượt)
+         assets/glitch-name-{dark,light}.svg   (chữ HoanBuCon, thỉnh thoảng glitch)
 
 Muốn đổi chữ thì sửa PHRASES rồi chạy lại.
 """
@@ -15,8 +16,9 @@ FONT = ROOT / "assets" / "fonts" / "Cyberpunk.ttf"
 PHRASES = ["AI Engineer", "Fullstack Web Developer", "Meme Lord 🐧"]
 GLYPHS = "!@#$%^&*<>[]{}|/?~_+=01ΔΨΩΞЖ7"
 
-WIDTH, HEIGHT = 800, 100
-FONT_SIZE = 50
+NAME = "HoanBuCon"
+# Kích thước (rộng, cao, cỡ chữ) cho từng loại
+SIZES = {"title": (800, 100, 50), "name": (640, 140, 96)}
 LETTER_SPACING = "-0.12em"
 
 # Màu lấy từ scifi.css của web (.hero-cyberpunk-title / light-mode)
@@ -69,11 +71,27 @@ def build_timeline(rng):
     return frames, t
 
 
+def build_name_timeline(rng):
+    """Chữ đứng yên, glitch 4 khung (xác suất 0.4) ở 2.8s và 7.3s, lặp lại mỗi 11s
+    (trên web: lần đầu sau 2.8s, sau đó cách nhau 3.5-7.5s)."""
+    total = 11.0
+    frames, t = [], 0.0
+    for at in (2.8, 7.3):
+        frames.append((t, at, NAME, None))
+        t = at
+        for i in range(4):
+            frames.append((t, t + FRAME, scramble(NAME, 0.4, rng), i))
+            t += FRAME
+    frames.append((t, total, NAME, None))
+    return frames, total
+
+
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def text_el(text, fill, dx=0, dy=0, hide_emoji=False):
+def text_el(text, fill, size, dx=0, dy=0, hide_emoji=False):
+    width, height, _ = size
     # Lớp màu lệch thì ẩn emoji (emoji không nhận màu fill) nhưng vẫn giữ độ rộng
     body = ""
     for c in text:
@@ -82,17 +100,18 @@ def text_el(text, fill, dx=0, dy=0, hide_emoji=False):
         else:
             body += esc(c)
     return (
-        f'<text x="{WIDTH / 2 + dx}" y="{HEIGHT / 2 + dy}" fill="{fill}">{body}</text>'
+        f'<text x="{width / 2 + dx}" y="{height / 2 + dy}" fill="{fill}">{body}</text>'
     )
 
 
-def build_svg(theme, frames, total, font_b64):
+def build_svg(theme, frames, total, font_b64, size, label, still_text):
     c = THEMES[theme]
+    width, height, font_size = size
     css = [
         "@font-face{font-family:'Cyberpunk';"
         f"src:url(data:font/ttf;base64,{font_b64}) format('truetype');}}",
         "text{font-family:'Cyberpunk',monospace;font-size:%dpx;letter-spacing:%s;word-spacing:0.3em;"
-        "text-anchor:middle;dominant-baseline:central;white-space:pre;}" % (FONT_SIZE, LETTER_SPACING),
+        "text-anchor:middle;dominant-baseline:central;white-space:pre;}" % (font_size, LETTER_SPACING),
         ".f{opacity:0;animation-duration:%.3fs;animation-iteration-count:infinite;"
         "animation-timing-function:step-end;}" % total,
         "@media (prefers-reduced-motion:reduce){.f{animation:none;}#still{opacity:1;}}",
@@ -106,14 +125,14 @@ def build_svg(theme, frames, total, font_b64):
         kf += f"{b:.4f}%{{opacity:0}}100%{{opacity:0}}"
         css.append(f"@keyframes k{i}{{{kf}}}.k{i}{{animation-name:k{i};}}")
         if g is None:
-            inner = text_el(text, c["main"])
+            inner = text_el(text, c["main"], size)
             groups.append(f'<g class="f k{i}" filter="url(#glow)">{inner}</g>')
         else:
             jx, jy, split = JITTER[g % len(JITTER)]
             inner = (
-                text_el(text, c["cyan"], jx - split, jy, hide_emoji=True)
-                + text_el(text, c["magenta"], jx + split, jy, hide_emoji=True)
-                + text_el(text, c["main"], jx, jy)
+                text_el(text, c["cyan"], size, jx - split, jy, hide_emoji=True)
+                + text_el(text, c["magenta"], size, jx + split, jy, hide_emoji=True)
+                + text_el(text, c["main"], size, jx, jy)
             )
             groups.append(f'<g class="f k{i}" filter="url(#glowStrong)">{inner}</g>')
 
@@ -131,23 +150,28 @@ def build_svg(theme, frames, total, font_b64):
 </filter>
 </defs>"""
     # Bản tĩnh cho người bật "giảm chuyển động"
-    still = f'<g id="still" opacity="0" filter="url(#glow)">{text_el(PHRASES[0], c["main"])}</g>'
+    still = f'<g id="still" opacity="0" filter="url(#glow)">{text_el(still_text, c["main"], size)}</g>'
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="{esc(" / ".join(PHRASES))}">'
-        f"<title>{esc(' / '.join(PHRASES))}</title>"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="{esc(label)}">'
+        f"<title>{esc(label)}</title>"
         f"<style>{''.join(css)}</style>{defs}{still}{''.join(groups)}</svg>"
     )
 
 
 def main():
-    rng = random.Random(115)  # seed cố định để mỗi lần chạy ra cùng một file
-    frames, total = build_timeline(rng)
     font_b64 = base64.b64encode(FONT.read_bytes()).decode()
-    for theme in THEMES:
-        out = ROOT / "assets" / f"glitch-title-{theme}.svg"
-        out.write_text(build_svg(theme, frames, total, font_b64), encoding="utf-8")
-        print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
+    rng = random.Random(115)  # seed cố định để mỗi lần chạy ra cùng một file
+    jobs = [
+        ("title", build_timeline(rng), " / ".join(PHRASES), PHRASES[0]),
+        ("name", build_name_timeline(rng), NAME, NAME),
+    ]
+    for kind, (frames, total), label, still in jobs:
+        for theme in THEMES:
+            out = ROOT / "assets" / f"glitch-{kind}-{theme}.svg"
+            svg = build_svg(theme, frames, total, font_b64, SIZES[kind], label, still)
+            out.write_text(svg, encoding="utf-8")
+            print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

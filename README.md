@@ -1,4 +1,10 @@
-<h1 align="center">👋 Hi, I'm Hoàn Bự Con</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-light.svg">
+    <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg" alt="HoanBuCon" />
+  </picture>
+</p>
 <h3 align="center">Applied AI Intern from Vietnam specializing in CV & Gen AI</h3>
 
 <div align="center">
