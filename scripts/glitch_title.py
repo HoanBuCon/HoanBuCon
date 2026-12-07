@@ -18,7 +18,7 @@ GLYPHS = "!@#$%^&*<>[]{}|/?~_+=01ΔΨΩΞЖ7"
 
 NAME = "HoanBuCon"
 # Kích thước (rộng, cao, cỡ chữ) cho từng loại
-SIZES = {"title": (800, 100, 50), "name": (640, 140, 96)}
+SIZES = {"title": (440, 56, 26), "name": (640, 140, 96)}
 LETTER_SPACING = "-0.12em"
 
 # Màu lấy từ scifi.css của web (.hero-cyberpunk-title / light-mode)
@@ -128,7 +128,8 @@ def build_svg(theme, frames, total, font_b64, size, label, still_text):
             inner = text_el(text, c["main"], size)
             groups.append(f'<g class="f k{i}" filter="url(#glow)">{inner}</g>')
         else:
-            jx, jy, split = JITTER[g % len(JITTER)]
+            k = min(1, font_size / 50)  # chữ nhỏ thì rung/lệch màu nhẹ hơn
+            jx, jy, split = (v * k for v in JITTER[g % len(JITTER)])
             inner = (
                 text_el(text, c["cyan"], size, jx - split, jy, hide_emoji=True)
                 + text_el(text, c["magenta"], size, jx + split, jy, hide_emoji=True)
@@ -137,14 +138,16 @@ def build_svg(theme, frames, total, font_b64, size, label, still_text):
             groups.append(f'<g class="f k{i}" filter="url(#glowStrong)">{inner}</g>')
 
     glow = c["glow"]
+    k = min(1, font_size / 50)  # chữ nhỏ thì glow nhỏ hơn
+    blur, blur_strong = 7 * k, 12 * k
     defs = f"""<defs>
 <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
-<feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="{blur:.1f}" result="b"/>
 <feComponentTransfer in="b" result="g"><feFuncA type="linear" slope="{glow}"/></feComponentTransfer>
 <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
 <filter id="glowStrong" x="-20%" y="-50%" width="140%" height="200%">
-<feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="{blur_strong:.1f}" result="b"/>
 <feComponentTransfer in="b" result="g"><feFuncA type="linear" slope="{min(glow + 0.3, 1)}"/></feComponentTransfer>
 <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>

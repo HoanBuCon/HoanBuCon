@@ -5,7 +5,7 @@
     <img src="https://raw.githubusercontent.com/HoanBuCon/HoanBuCon/master/assets/glitch-name-dark.svg" alt="HoanBuCon" />
   </picture>
 </p>
-<h3 align="center">Applied AI Intern from Vietnam specializing in CV & Gen AI</h3>
+<h3 align="center">AI Engineer Intern from Vietnam, focused on LLMs, RAG & Agentic AI</h3>
 
 <div align="center">
   <a href="https://hoanbucon.id.vn" target="_blank">
